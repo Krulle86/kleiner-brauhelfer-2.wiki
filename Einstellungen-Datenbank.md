@@ -1,19 +1,16 @@
-Damit auf die Datenbank und Tabelle richtig zugegriffen werden kann, ist ein lokaler Server von Tozzi nötig:
-[https://github.com/DottoreTozzi/iSpindel-TCP-Server](https://github.com/DottoreTozzi/iSpindel-TCP-Server)
-Richtet den Server nach der Dokumentation ein.
-Darüber hinaus ist es wichtig, parallel zu dem root-Account einen zweiten Nutzer zu erstellen, welcher lediglich Zugriff auf die iSpindle-Datenbank hat. Dieser bekommt erweiterte Rechte damit über den KBH auf die Datenbank zugegriffen werden kann.
+Ich empfehle das vorgefertigte Image von Tozzi:
+https://hobbybrauer.de/forum/viewtopic.php?f=58&t=15915
 
-Meldet euch mit dem root-Nutzer per phpmyadmin an der Datenbank an und öffnete den Tab "Benutzer":
-![phpmyadmin Benutzer](https://i.ibb.co/qnxHX5J/phpmyadmin-Startpage-Benutzer.png)
+Damit funktioniert schon fast alles:
+Es muss die Datenbank noch für das gesamte Netzwerk frei gegeben werden.
+1. Verbindet euch per ssh mit dem Pi
+2. gebt ein: sudo nano /etc/mysql/mariadb.conf.d/50-server.cnf
+3. Sucht die Stelle mit "bind-address"
+4. Tragt dort anstatt 127.0.0.1 = 0.0.0.0 ein
+5. ctrl + x
+6. mit "j" bestätigen
+7. sudo systemctl restart mariadb -> startet den service neu
+8. Spaß haben :)
 
-Klickt in dem nächsten Fenster auf "Rechte ändern" des neuen Nutzers (hier iSpindle):
-![Rechte ändern](https://i.ibb.co/6nmQMgh/phpmyadmin-Benutzer-bersicht.png)
-
-Ändert die Einstellungen wie auf dem Bild 
-![Globale Rechte](https://i.ibb.co/yNWXcbf/phpmyadmin-Global.png)
-
-und klickt euch oben mit "Anmelde-Informationen" ins nächste Menu:
-![Anmelde-Informationen](https://i.ibb.co/VwtyL5g/phpmyadmin-Host.png)
-
-In diesem Menu müsste ihr unter dem Menu "Host" das Feld auf "Jeder Host" ändern. Ob ihr den alten Account beibehaltet oder  löscht, ist egal.
-Bestätigt zum Schluss alle Eingaben mit "OK" und die Verbindung zu der Datenbank sollte funktionieren. Testet dies im KBH mit "Teste die Verbindung".
+siehe hierzu auch:
+https://websiteforstudents.com/configure-remote-access-mysql-mariadb-databases/
